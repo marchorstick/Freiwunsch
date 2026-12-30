@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Freiwunsch</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1f5f78">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Freiwunsch">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<link rel="icon" href="/icon-192.png">
+<style>
+:root{--ink:#0f2e3a;--soft:#3b5661;--go:#0b6b4a;--wait:#8a4a0c;--glass:rgba(255,255,255,.58)}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html{background:#d9a877}
+body{font:16px/1.4 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--ink);min-height:100vh;overflow-x:hidden}
+button,input{font:inherit;color:inherit}
+#scene{position:fixed;inset:0;width:100%;height:100vh;height:100lvh;overflow:visible;z-index:-1}
+main{max-width:520px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 18px) 16px calc(env(safe-area-inset-bottom) + 112px)}
+h1{font-size:32px;font-weight:700;letter-spacing:-.02em;color:#fff;text-shadow:0 1px 12px rgba(10,50,70,.45)}
+.sub{color:#fff;font-size:16px;text-shadow:0 1px 8px rgba(10,50,70,.6)}
+.air{height:max(150px,calc(49vh - 85px - env(safe-area-inset-top)))}
+.glass{position:relative;background:linear-gradient(160deg,rgba(255,255,255,.74),var(--glass) 45%,rgba(255,255,255,.66));
+ -webkit-backdrop-filter:blur(18px) saturate(1.7);backdrop-filter:blur(18px) saturate(1.7);
+ border-radius:28px;box-shadow:inset 0 1px 1px rgba(255,255,255,.95),inset 0 -1px 1px rgba(255,255,255,.45),inset 0 0 0 .5px rgba(255,255,255,.6),0 10px 30px rgba(60,35,10,.2)}
+.card{padding:20px;margin-top:14px}
+h2{font-size:20px;letter-spacing:-.01em;line-height:1.25}
+h3{font-size:17px;line-height:1.3;overflow-wrap:anywhere}
+.count{font-size:44px;font-weight:700;letter-spacing:-.035em;line-height:1.05;margin:2px 0 4px}
+.muted{color:var(--soft);font-size:15px}
+.win{border-top:1px solid rgba(15,46,58,.14);padding-top:14px;margin-top:14px}
+.win ul{list-style:none;padding:0;margin-top:6px}.win li{padding:3px 0;font-weight:600;overflow-wrap:anywhere}
+.sect{display:inline-block;font-size:18px;font-weight:700;margin:22px 0 0;padding:9px 18px}
+.rows{margin-top:12px;display:grid;gap:8px}
+.r{display:grid;grid-template-columns:62px 1fr;gap:4px 8px;font-size:15px;align-items:baseline}
+.r b{font-weight:700}.go{color:var(--go);font-weight:600}.wait{color:var(--ink)}.over{color:var(--soft)}
+.top{display:flex;gap:12px;justify-content:space-between;align-items:flex-start}
+.ic{border:0;background:rgba(15,46,58,.09);width:44px;height:44px;border-radius:50%;flex:none;margin:-6px -6px 0 0;display:grid;place-items:center;cursor:pointer}
+#nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom)*.6 + 12px);display:flex;padding:5px;border-radius:40px;width:min(360px,calc(100% - 40px));z-index:5}
+nav button{flex:1;border:0;background:none;border-radius:34px;padding:8px 4px 7px;font-size:12px;font-weight:600;cursor:pointer;display:grid;justify-items:center;gap:2px}
+nav button[aria-current=page]{background:rgba(255,255,255,.78);box-shadow:inset 0 1px 1px #fff,0 2px 8px rgba(15,46,58,.16)}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.btn{display:block;width:100%;border:0;border-radius:24px;padding:14px 18px;font-weight:650;background:var(--ink);color:#fff;margin-top:14px;cursor:pointer;min-height:48px}
+a.btn{text-align:center;text-decoration:none}
+.btn.alt{background:rgba(255,255,255,.7);color:var(--ink)}
+.btn:disabled{opacity:.55}
+label{display:block;font-size:15px;font-weight:600;margin-top:14px}
+input[type=text],input[type=password],input[type=search],input[type=url]{width:100%;border:1px solid rgba(15,46,58,.2);background:rgba(255,255,255,.78);border-radius:16px;padding:12px 14px;margin-top:6px;font-size:16px;font-weight:400;-webkit-appearance:none;appearance:none}
+:focus-visible{outline:3px solid #0a6fa0;outline-offset:2px}
+.pick{display:flex;gap:14px;align-items:center;width:100%;text-align:left;border:0;background:none;padding:12px 0;min-height:56px;cursor:pointer;border-top:1px solid rgba(15,46,58,.12)}
+.pick:first-of-type{border-top:0}
+.pick span{min-width:0;flex:1}.pick strong{display:block;font-weight:600;overflow-wrap:anywhere}
+.dot{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid rgba(15,46,58,.45);display:grid;place-items:center}
+.dot svg{display:none;width:16px;height:16px;stroke-width:3}
+[aria-pressed=true] .dot{background:var(--go);border-color:var(--go);color:#fff}[aria-pressed=true] .dot svg{display:block}
+#toast{position:fixed;left:50%;transform:translate(-50%,20px);bottom:calc(env(safe-area-inset-bottom) + 100px);background:var(--ink);color:#fff;border-radius:22px;padding:12px 18px;font-size:15px;width:max-content;max-width:calc(100% - 40px);opacity:0;pointer-events:none;transition:.25s;z-index:9}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+.err{color:#9c2413;font-size:15px;margin-top:10px}
+.frond{transform-box:fill-box;animation:sway 7s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-1.2deg)}to{transform:rotate(1.6deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg id="scene" viewBox="0 0 390 844" preserveAspectRatio="xMidYMin meet" aria-hidden="true">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f5f78"/><stop offset=".45" stop-color="#5aa5a8"/><stop offset=".8" stop-color="#f3c98f"/><stop offset="1" stop-color="#f7a873"/></linearGradient>
+<linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9a77c"/><stop offset=".3" stop-color="#4f9ea3"/><stop offset="1" stop-color="#2c7f8c"/></linearGradient>
+<linearGradient id="sand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1cf9d"/><stop offset="1" stop-color="#d9a877"/></linearGradient>
+<linearGradient id="beer" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc83d"/><stop offset="1" stop-color="#e28a12"/></linearGradient>
+<linearGradient id="van" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#dfe6e8"/></linearGradient>
+<g id="palm">
+ <path d="M0 0C10-50 6-110 30-165l9 3C20-108 24-50 14 0Z" fill="#6b4630"/>
+ <path d="M4-24l14 2M6-52l13 2M9-80l12 3M14-108l12 3M22-136l11 4" stroke="#4d301f" stroke-width="2"/>
+ <g class="frond" fill="#12604f" style="transform-origin:50% 40%">
+  <path d="M35-164C10-190-22-186-46-158c26-10 52-12 81-6Z"/><path d="M35-164C8-172-18-152-26-120c16-22 36-34 61-44Z" fill="#0d4d42"/>
+  <path d="M35-164C40-198 18-218-14-222c22 14 38 32 49 58Z" fill="#1a7560"/><path d="M35-164C44-198 74-212 104-204c-28 6-50 18-69 40Z" fill="#1a7560"/>
+  <path d="M35-164C62-184 96-174 114-144c-26-14-50-20-79-20Z"/><path d="M35-164C62-168 84-146 88-114c-14-22-30-38-53-50Z" fill="#0d4d42"/>
+ </g><circle cx="31" cy="-158" r="5" fill="#7a4a22"/><circle cx="40" cy="-156" r="5" fill="#8b5a2b"/></g>
+<g id="mug"><path d="M22 10h9a6 6 0 0 1 6 6v9a6 6 0 0 1-6 6h-9" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="4"/>
+ <path d="M0 4h24l-2 36H2Z" fill="url(#beer)"/><path d="M6 14v20M12 14v20M18 14v20" stroke="#fff" stroke-opacity=".4" stroke-width="2"/>
+ <path d="M-2 6a6 6 0 0 1 5-8 7 7 0 0 1 12-2 6 6 0 0 1 10 4 5 5 0 0 1 0 9c-3 2-5-1-8 1s-3 5-6 3-4-3-7-2-6-1-6-5Z" fill="#fffaf0"/></g>
+</defs>
+<rect x="-3000" y="-900" width="6400" height="902" fill="#1f5f78"/>
+<rect x="-3000" width="6400" height="252" fill="url(#sky)"/>
+<circle cx="292" cy="222" r="34" fill="#fff0c9"/><circle cx="292" cy="222" r="58" fill="#fff0c9" opacity=".25"/>
+<path d="M-3000 250h2950l70-26 44 14 60-30 70 34 40-10 66 18h3100v6h-6400Z" fill="#5d8f93" opacity=".55"/>
+<rect x="-3000" y="250" width="6400" height="66" fill="url(#sea)"/>
+<path d="M250 262h84M266 270h54M232 280h40M300 284h50M40 276h60M130 268h40" stroke="#fff0c9" stroke-width="2.5" stroke-linecap="round" opacity=".6"/>
+<path d="M-3000 312H-20c60-12 110 8 180 0s140-12 250-2h2990v3000h-6400Z" fill="url(#sand)"/>
+<path d="M-3000 312H-20c60-12 110 8 180 0s140-12 250-2h2990" fill="none" stroke="#fff" stroke-width="4" opacity=".7"/>
+<g transform="translate(-6 372) scale(1.1)"><use href="#palm"/></g>
+<g transform="translate(384 352) scale(-.86 .86)"><use href="#palm"/></g>
+<!-- Camper -->
+<g transform="translate(82 212)">
+ <ellipse cx="112" cy="143" rx="136" ry="8" fill="#8a5a30" opacity=".35"/>
+ <g fill="none" stroke="#23343b" stroke-width="3"><circle cx="-8" cy="98" r="18"/><circle cx="-14" cy="92" r="18" opacity=".6"/><path d="M-8 98l4-26 10-4" stroke="#d2452f"/><path d="M8 84h-8M8 112h-10" stroke="#5b6a70"/></g>
+ <path d="M8 24Q8 14 18 14H150Q162 14 170 26L192 62 216 74Q228 80 229 94V122Q229 130 220 130H14Q6 130 6 122Z" fill="url(#van)"/>
+ <path d="M6 112H229V122Q229 130 220 130H14Q6 130 6 122Z" fill="#39464b"/>
+ <path d="M152 44Q152 38 158 38H172L190 66H152Z" fill="#23424d"/><path d="M158 42h8l-8 20Z" fill="#7fb3b8" opacity=".6"/>
+ <path d="M176 36L196 66" stroke="#23343b" stroke-width="3"/>
+ <path d="M196 62v14M192 66h9v13h-9Z" fill="#23343b"/>
+ <rect x="24" y="46" width="42" height="24" rx="5" fill="#23424d"/><path d="M29 50h14l-9 16h-5Z" fill="#7fb3b8" opacity=".5"/>
+ <path d="M84 36h52v86H84Z" fill="#2a2320"/><path d="M88 40h44v78H88Z" fill="#ffcf7d"/><path d="M88 80h20v38H88Z" fill="#8c8f8e"/><path d="M94 74a7 6 0 0 0 14 0Z" fill="#fffaf0"/><path d="M114 40v78" stroke="#e0a551" stroke-width="2"/>
+ <rect x="82" y="128" width="52" height="5" rx="2" fill="#c8d0d3"/>
+ <path d="M12 78h66M142 78h50" stroke="#23343b" stroke-width="2"/><rect x="146" y="84" width="10" height="4" rx="2" fill="#23343b"/>
+ <path d="M212 80q12 3 15 14l-14-2Z" fill="#fff6cf" stroke="#9aa7ab"/>
+ <path d="M34 8h26q4 0 4 6H30q0-6 4-6ZM92 9h34q4 0 4 5H88q0-5 4-5Z" fill="#aeb9bd"/>
+ <g fill="#20282b"><circle cx="46" cy="126" r="18"/><circle cx="190" cy="126" r="18"/></g><g fill="#b9c3c7"><circle cx="46" cy="126" r="9"/><circle cx="190" cy="126" r="9"/></g><g fill="#20282b"><circle cx="46" cy="126" r="3"/><circle cx="190" cy="126" r="3"/></g>
+ <!-- Markise, Lichterkette -->
+ <path d="M14 20H146L158 40H-2Z" fill="#f4ede0"/><path d="M14 20h22l-6 20H-2ZM58 20h22l-2 20H46ZM102 20h22l10 20h-32Z" fill="#e2694a"/>
+ <path d="M-2 40h160v4H-2Z" fill="#6f7a7e"/><path d="M0 44L-4 138M156 44l4 94" stroke="#8d989c" stroke-width="2.5"/>
+ <path d="M0 46q40 16 78 0 40 16 78 0" fill="none" stroke="#5b4a35" stroke-width="1.2"/><g fill="#fff1a8"><circle cx="20" cy="52" r="3"/><circle cx="40" cy="54" r="3"/><circle cx="60" cy="52" r="3"/><circle cx="98" cy="52" r="3"/><circle cx="118" cy="54" r="3"/><circle cx="138" cy="52" r="3"/></g>
+</g>
+<!-- Kiste mit Bierchen -->
+<g transform="translate(262 328)"><ellipse cx="42" cy="74" rx="56" ry="7" fill="#8a5a30" opacity=".35"/>
+ <path d="M0 38h84v34H0Z" fill="#a8703c"/><path d="M0 48h84M0 60h84" stroke="#7d4f27" stroke-width="2.5"/><path d="M-3 34h90v7H-3Z" fill="#c08749"/>
+ <use href="#mug" x="8" y="-6"/><use href="#mug" x="46" y="-6"/></g>
+<g stroke="#c08f5c" stroke-width="2.5" stroke-linecap="round" opacity=".6"><path d="M30 440h40M150 470h60M280 520h50M60 600h70M220 660h60M90 760h50"/></g>
+</svg>
+<main id="app"></main>
+<nav class="glass" id="nav" hidden></nav>
+<div id="toast" role="status"></div>
+<script type="module">
+import * as L from './logic.js';
+const $ = s => document.querySelector(s), app = $('#app');
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const mem = { get(k){ try { return localStorage.getItem(k); } catch { return null; } }, set(k,v){ try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k,v); } catch {} } };
+const I = {
+ home:'<svg class="i" viewBox="0 0 24 24"><path d="M12 21c0-5 .5-8 1.500-11M13 10C10 6 6 6 3 9M13 10c-4-1-6 1-7 4M13 10c0-4-2-6-5-7M13 10c1-4 4-6 8-5M13 10c4-1 7 1 8 5M7 21h11"/></svg>',
+ cal:'<svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="4"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/></svg>',
+ set:'<svg class="i" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>',
+ ok:'<svg class="i" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>', x:'<svg class="i" viewBox="0 0 24 24" style="width:18px"><path d="M6 6l12 12M18 6L6 18"/></svg>'};
+let code = mem.get('fw-code'), demo = new URLSearchParams(location.search).has('demo'), tab = 'home', q = '', D = null, loading = false, err = '';
+try { if (code) D = JSON.parse(mem.get('fw-data')); } catch {}
+
+let tt; const toast = m => { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 4000); };
+async function api(path, body) {
+  const r = await fetch('/api/' + path, { method: body ? 'POST' : 'GET', headers: { 'x-app-code': encodeURIComponent(code), 'content-type': 'application/json' }, body: body && JSON.stringify(body) })
+    .catch(() => { throw new Error('Keine Verbindung.'); });
+  const j = await r.json().catch(() => ({ error: `Server antwortet nicht richtig (${r.status}).` }));
+  if (!r.ok) throw Object.assign(new Error(j.error), { status: r.status });
+  return j;
+}
+function demoData() {
+  const t = L.zurichNow().date, [y, m] = L.parts(t), e = (n, title, cal, mo, d, len = 1, time = '') => { const s = L.iso(y, m + mo, d); return { key: 'd' + n, cal, title, start: s, end: L.addDays(s, len - 1), time }; };
+  const ev = [e(1,'Zahnarzt',0,1,14,1,'10:30'), e(2,'Skiweekend mit den Jungs',0,3,18,3), e(3,'Elternabend',1,3,24,1,'19:00'), e(4,'Geburtstag Oma',1,5,6), e(5,'Camping am See',1,7,16,4), e(6,'Hochzeit Niklas',0,8,14,1,'14:00'), e(7,'Stadtfest',0,9,4,2)].sort((a,b)=>a.start<b.start?-1:1);
+  return { events: ev, pool: [...ev.filter(x => ['d2','d5','d6'].includes(x.key)), { key: 'fix|x', cal: -1, title: 'Weihnachten', start: L.iso(y + 1, 12, 24), end: L.iso(y + 1, 12, 26), time: '', fixed: true }], errors: [], settings: { cals: [{ name: 'Privat', url: '' }, { name: 'Familie', url: '' }], chat: null, token: true }, last: null };
+}
+let saving = Promise.resolve(), pending = 0;
+async function refresh() {
+  if (demo) { D ||= demoData(); return render(); }
+  if (!code || loading) return;
+  loading = true;
+  try { await saving; const n = await api('data'); if (!pending) { D = n; mem.set('fw-data', JSON.stringify(D)); } err = ''; }
+  catch (e) { if (e.status === 401) { code = null; mem.set('fw-code'); mem.set('fw-data'); D = null; } err = e.message; }
+  loading = false;
+  if (!app.contains(document.activeElement) || !document.activeElement.matches('input')) render();
+}
+function toggle(key) {
+  const i = D.pool.findIndex(p => p.key === key);
+  if (i >= 0) D.pool.splice(i, 1); else { D.pool.push(D.events.find(e => e.key === key)); D.pool.sort((a,b) => a.start < b.start ? -1 : 1); }
+  if (demo) return;
+  mem.set('fw-data', JSON.stringify(D));
+  const pool = D.pool.map(p => ({ ...p })); pending++;
+  saving = saving.then(() => api('pool', { pool })).catch(e => toast('Nicht gespeichert: ' + e.message)).finally(() => pending--);
+}
+const calName = i => D.settings.cals[i]?.name || `Kalender ${i + 1}`;
+const inDays = d => { const n = L.diffDays(L.zurichNow().date, d); return n === 0 ? 'Heute' : n === 1 ? 'Morgen' : `In ${n} Tagen`; };
+
+function home() {
+  const now = L.zurichNow(), n = L.nextNotice(now, '24:00'), w = n.w;
+  const li = r => { const x = L.overlapping(D.pool, r); return x.length ? `<ul>${x.map(e => `<li>${esc(e.title)}, ${L.short(e.start)}</li>`).join('')}</ul>` : '<p class="muted">Keine wichtigen Termine in diesem Zeitraum</p>'; };
+  const stfd = `<div class="win"><h3>STFD ${n.kind === 'bid' ? `${L.short(w.open)} bis ${L.short(w.stfdLast)}` : `bis und mit ${L.short(w.stfdLast)}`}</h3><p class="muted">Für ${L.short(w.stfd.from)} bis ${L.long(w.stfd.to).slice(3)}</p>${li(w.stfd)}</div>`;
+  const ltfd = `<div class="win"><h3>LTFD ${n.kind === 'close' ? 'ist offen' : n.kind === 'bid' ? `ab ${L.short(w.open)}` : `ab ${L.short(w.open)}`}</h3><p class="muted">${n.kind !== 'close' ? 'Neu' : 'Zuletzt dazugekommen'}: ${L.monthName(w.ltfd.from)}</p>${li(w.ltfd)}</div>`;
+  const cnt = L.openRequests(D.pool, now).length;
+  const start = `<a class="btn" id="start" href="https://my.swiss.com" target="_blank" rel="noopener noreferrer">Eingabe starten</a><p class="muted" style="margin-top:8px">${cnt ? `Kopiert ${cnt === 1 ? '1 Termin' : cnt + ' Termine'} für Claude und öffnet my.swiss` : 'Öffnet my.swiss. Zurzeit ist kein wichtiger Termin offen.'}</p>`;
+  const bid = `<div class="win"><h3>Bidding ${L.monthName(w.bid.from)}</h3><p class="muted">Schliesst um Mitternacht</p>${li(w.bid)}</div>`;
+  const row = (nm, cls, txt) => `<div class="r"><b>${nm}</b><span class="${cls}">${txt}</span></div>`;
+  const cards = D.pool.map(e => {
+    const f = L.forEvent(e), tag = (a, x) => a.length > 1 ? ` (${L.short(x.from)}${x.from === x.to ? '' : `–${L.short(x.to)}`})` : '';
+    const rows = f.ltfd.map(x => L.ltfdState(x, now) === 'open' ? row('LTFD',f.stfd.every(s => L.stfdState(s, now) === 'over') ? 'over' : 'go',`Offen seit ${L.long(x.open)}${tag(f.ltfd,x)}`) : row('LTFD','wait',`Ab ${L.long(x.open)}${tag(f.ltfd,x)}`)).join('')
+      + f.stfd.map(x => { const s = L.stfdState(x, now), t = tag(f.stfd,x); return s === 'open' ? row('STFD','go',`Offen bis und mit ${L.long(x.last)}${t}`) : s === 'wait' ? row('STFD','wait',`${L.short(x.open)} bis ${L.long(x.last).slice(3)}${t}`) : row('STFD','over',`Fenster vorbei${t}`); }).join('')
+      + f.bid.map(x => now.date > x.last ? row('Bidding','over',`Geschlossen${tag(f.bid,x)}`) : row('Bidding','wait',`Bis und mit ${L.long(x.last)}${tag(f.bid,x)}`)).join('');
+    return `<article class="glass card"><div class="top"><div><h3>${esc(e.title)}</h3><p class="muted">${L.range(e.start,e.end)}${e.fixed ? ' · jedes Jahr' : ''}</p></div>${e.fixed ? '' : `<button class="ic" data-rm="${esc(e.key)}" aria-label="${esc(e.title)} entfernen">${I.x}</button>`}</div>
+    ${e.missing ? '<p class="err">Steht nicht mehr im Kalender</p>' : ''}<div class="rows">${rows}</div></article>`; }).join('');
+  return `<h1>Freiwunsch</h1><p class="sub">${demo ? 'Demo mit Beispielterminen' : 'Alles Wichtige rechtzeitig frei'}</p><div class="air"></div>
+  <section class="glass card" style="margin-top:0"><h2>${n.kind === 'open' ? 'Nächstes Fenster öffnet' : n.kind === 'bid' ? 'Bidding schliesst' : 'STFD-Fenster schliesst'}</h2><p class="count">${inDays(n.date)}</p><p class="muted">${L.long(n.date)}</p>${start}${n.kind === 'open' ? ltfd + stfd : n.kind === 'bid' ? bid + ltfd + stfd : stfd + ltfd}</section>
+  <h2 class="glass sect">Wichtige Termine</h2>${cards || '<div class="glass card"><p>Noch keine Termine ausgewählt.</p><button class="btn" data-tab="cal">Termine auswählen</button></div>'}`;
+}
+function list() {
+  const on = new Set(D.pool.map(p => p.key)), s = q.trim().toLowerCase(), ev = D.events.filter(e => !s || e.title.toLowerCase().includes(s));
+  let out = '', cur = '';
+  for (const e of ev) { const m = L.monthName(e.start); if (m !== cur) { out += (cur ? '</section>' : '') + `<section class="glass card"><h2>${m}</h2>`; cur = m; }
+    out += `<button class="pick" data-key="${esc(e.key)}" aria-pressed="${on.has(e.key)}"><span><strong>${esc(e.title)}</strong><span class="muted">${L.range(e.start,e.end)}${e.time ? ', ' + e.time : ''} · ${esc(calName(e.cal))}</span></span><i class="dot">${I.ok}</i></button>`; }
+  if (cur) return out + '</section>';
+  const has = demo || D.settings.cals.some(c => c?.url);
+  return `<div class="glass card"><p>${s ? 'Kein Termin passt zur Suche.' : has ? 'Keine kommenden Termine gefunden.' : 'Noch kein Kalender hinterlegt.'}</p>${has ? '' : '<button class="btn" data-tab="set">Kalender hinterlegen</button>'}</div>`;
+}
+const cal = () => `<h1>Termine</h1><p class="sub">Tippe an, was dir wichtig ist</p>
+  ${D.errors.map(i => `<div class="glass card"><p class="err" style="margin:0">«${esc(calName(i))}» konnte nicht geladen werden. Prüfe den Link in den Einstellungen.</p></div>`).join('')}
+  <input type="search" id="q" placeholder="Suchen" aria-label="Termine suchen" value="${esc(q)}" style="margin-top:16px;background:rgba(255,255,255,.88)"><div id="list">${list()}</div>`;
+function sett() {
+  const s = D.settings, c = i => s.cals[i] || {}, n = L.nextNotice(L.zurichNow());
+  return `<h1>Einstellungen</h1><form class="glass card" id="calform"><h2>Kalender</h2><p class="muted">Öffentliche iCloud-Links, beginnen mit webcal://</p>
+  ${[0,1].map(i => `<label>Name ${i + 1}<input type="text" name="n${i}" value="${esc(c(i).name)}" placeholder="${i ? 'Familie' : 'Privat'}"></label><label>Link ${i + 1}<input type="text" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" name="u${i}" value="${esc(c(i).url)}" placeholder="webcal://"></label>`).join('')}
+  <button class="btn">Kalender speichern</button></form>
+  <section class="glass card"><h2>Telegram</h2><p class="muted">${!s.token ? 'TELEGRAM_BOT_TOKEN fehlt noch in Netlify.' : s.chat ? `Verbunden mit ${esc(s.chat.name)}` : 'Schreib deinem Bot «Hallo», dann hier verbinden.'}</p>
+  <button class="btn ${s.chat ? 'alt' : ''}" data-act="telegram-connect">${s.chat ? 'Neu verbinden' : 'Telegram verbinden'}</button>${s.chat ? '<button class="btn" data-act="telegram-test">Testnachricht senden</button>' : ''}
+  <p class="muted" style="margin-top:14px">Nächste Nachricht: ${L.long(n.date)}, ${n.time}${D.last ? `<br>Zuletzt gesendet: ${L.long(D.last.date)}, ${D.last.time}` : ''}</p></section>
+  <section class="glass card"><button class="btn alt" style="margin:0" data-act="logout">${demo ? 'Demo beenden' : 'Abmelden'}</button></section>`;
+}
+const login = () => `<h1>Freiwunsch</h1><p class="sub">Alles Wichtige rechtzeitig frei</p><div class="air"></div><form class="glass card" id="login" style="margin-top:0"><h2>Anmelden</h2><label>App-Code<input type="password" id="code" autocomplete="current-password" required></label>${err ? `<p class="err">${esc(err)}</p>` : ''}<button class="btn">Anmelden</button><button type="button" class="btn alt" data-act="demo">Demo ansehen</button></form>`;
+function render() {
+  const inn = demo || code; $('#nav').hidden = !inn; $('#nav').style.display = inn ? '' : 'none';
+  if (!inn) { app.innerHTML = login(); return; }
+  $('#nav').innerHTML = [['home','Fenster'],['cal','Termine'],['set','Einstellungen']].map(([k,t]) => `<button data-tab="${k}" ${tab === k ? 'aria-current="page"' : ''}>${I[k]}${t}</button>`).join('');
+  if (!D) { app.innerHTML = `<h1>Freiwunsch</h1><div class="air"></div><div class="glass card"><p>${err ? esc(err) : 'Termine werden geladen …'}</p>${err ? '<button class="btn" data-act="retry">Nochmals versuchen</button>' : ''}</div>`; return; }
+  app.innerHTML = { home, cal, set: sett }[tab]() ;
+}
+document.addEventListener('click', async e => {
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.tab) { tab = d.tab; render(); scrollTo(0, 0); }
+  else if (d.key) { toggle(d.key); b.setAttribute('aria-pressed', D.pool.some(p => p.key === d.key)); }
+  else if (d.rm) { toggle(d.rm); render(); toast('Aus den wichtigen Terminen entfernt'); }
+  else if (d.act === 'demo') { demo = true; refresh(); }
+  else if (d.act === 'retry') { err = ''; render(); refresh(); }
+  else if (d.act === 'logout') { demo = false; code = null; D = null; tab = 'home'; mem.set('fw-code'); mem.set('fw-data'); render(); }
+  else if (d.act) {
+    if (demo) return toast('In der Demo nicht verfügbar');
+    b.disabled = true;
+    try { const r = await api(d.act, {}); if (r.chat) D.settings.chat = r.chat; toast(r.chat ? `Verbunden mit ${r.chat.name}` : 'Nachricht gesendet'); render(); }
+    catch (x) { toast(x.message); b.disabled = false; }
+  }
+});
+// Synchron kopieren: iOS erlaubt es nur direkt beim Tippen, bevor sich my.swiss öffnet
+function copy(text) {
+  const t = document.createElement('textarea'); t.value = text; t.readOnly = true; t.style.cssText = 'position:fixed;top:0;opacity:0;font-size:16px';
+  document.body.append(t); t.focus({ preventScroll: true }); t.setSelectionRange(0, text.length);
+  let ok = false; try { ok = document.execCommand('copy'); } catch {}
+  t.remove(); return ok;
+}
+document.addEventListener('click', e => {
+  if (!e.target.closest('#start')) return;
+  const now = L.zurichNow(), items = L.openRequests(D.pool, now);
+  if (!items.length) return;
+  const text = L.requestText(items, now);
+  if (copy(text)) return toast('Kopiert. Jetzt in den Claude-Chat einfügen.');
+  e.preventDefault();
+  (navigator.clipboard?.writeText(text) ?? Promise.reject()).then(() => { toast('Kopiert.'); location.href = 'https://my.swiss.com'; }, () => toast('Kopieren hat nicht geklappt. Bitte nochmals tippen.'));
+});
+document.addEventListener('submit', async e => {
+  e.preventDefault(); const f = e.target, b = f.querySelector('.btn');
+  if (f.id === 'login') { code = $('#code').value.trim(); $('#code').blur(); mem.set('fw-code', code); err = ''; render(); return refresh(); }
+  if (demo) return toast('In der Demo nicht verfügbar');
+  b.disabled = true;
+  try { await api('calendars', { cals: [0,1].map(i => ({ name: f['n' + i].value, url: f['u' + i].value })) }); document.activeElement?.blur(); await refresh(); toast(D.errors.length ? 'Gespeichert, aber ein Kalender lädt nicht' : `${D.events.length} Termine geladen`); }
+  catch (x) { toast(x.message); }
+  b.disabled = false;
+});
+document.addEventListener('input', e => { if (e.target.id === 'q') { q = e.target.value; $('#list').innerHTML = list(); } });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
+if ('serviceWorker' in navigator && !demo) navigator.serviceWorker.register('/sw.js').catch(() => {});
+render(); refresh();
+</script>
+</body>
+</html>
